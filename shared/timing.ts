@@ -12,6 +12,8 @@ export const ANIM = {
   card: 2600,
   buy: 700,
   pay: 450,
+  /** Rent lingers longer than other payments so everyone sees who paid whom. */
+  rent: 1100,
   salary: 300,
   build: 450,
   mortgage: 250,
@@ -42,7 +44,7 @@ export function eventDuration(e: GameEvent): number {
     case 'buy':
       return ANIM.buy;
     case 'pay':
-      return ANIM.pay;
+      return e.reason === 'rent' ? ANIM.rent : ANIM.pay;
     case 'salary':
     case 'collect':
       return ANIM.salary;

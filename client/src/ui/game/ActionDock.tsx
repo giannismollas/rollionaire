@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Dices, Gavel, Hammer, Handshake, Lock, Ticket, ArrowRight, Skull, Wallet, Sticker, ShoppingCart } from 'lucide-react';
 import { JAIL_FINE, TILES } from '@shared/board';
 import { useCatalog } from '../../lib/catalog';
-import { actorId, getPlayer } from '@shared/rules';
+import { actorId, getPlayer, liquidationValue } from '@shared/rules';
 import type { GameState } from '@shared/types';
 import { act, sendEmote } from '../../lib/actions';
 import { useGame, serverNow } from '../../store/game';
@@ -88,15 +88,47 @@ function DebtPanel({ state, meId }: { state: GameState; meId: string }) {
   const me = getPlayer(state, meId)!;
   const creditor = debt.creditorId ? getPlayer(state, debt.creditorId) : null;
   const [confirm, setConfirm] = useState(false);
+  const raisable = liquidationValue(state, meId);
+  const short = debt.amount - me.cash;
+  const to = creditor ? creditor.name : 'the bank';
+  // Even selling every building and mortgaging everything wouldn't cover it: the player is out.
+  if (short > raisable) {
+    return (
+      <motion.div className="center-card debt-card" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+        <div className="debt-head">
+          <Skull />
+          <div>
+            <h3>
+              You owe {money(debt.amount)} to {to} — and can’t pay
+            </h3>
+            <p className="muted">
+              You have {money(me.cash)}
+              {raisable > 0 ? ` and could raise only ${money(raisable)} more by selling and mortgaging everything` : ' and nothing left to sell or mortgage'}. That’s{' '}
+              {money(short - raisable)} short, so you’re bankrupt: everything you own goes to {to}.
+            </p>
+          </div>
+        </div>
+        <div className="center-actions">
+          <button className="btn btn-danger btn-lg grow" onClick={() => void act({ type: 'bankrupt' })}>
+            <Skull /> Declare bankruptcy
+          </button>
+        </div>
+      </motion.div>
+    );
+  }
   return (
     <motion.div className="center-card debt-card" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
       <div className="debt-head">
         <Wallet />
         <div>
           <h3>
-            You owe {money(debt.amount)} {creditor ? `to ${creditor.name}` : 'to the bank'}
+            You owe {money(debt.amount)} to {to}
           </h3>
-          <p className="muted">You have {money(me.cash)}. Sell houses or mortgage properties to raise the difference.</p>
+          <p className="muted">
+            {short > 0
+              ? `You have ${money(me.cash)}. Raise ${money(short)} more by selling houses or mortgaging properties (up to ${money(raisable)} available), then pay.`
+              : `You have ${money(me.cash)} — enough to pay now.`}
+          </p>
         </div>
       </div>
       <div className="center-actions">

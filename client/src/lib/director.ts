@@ -3,6 +3,7 @@ import { CARDS, DECK_INFO } from '@shared/cards';
 import type { GameUpdate } from '@shared/protocol';
 import { getItem } from './catalog';
 import { ANIM } from '@shared/timing';
+import type { CelebrationDef } from '@shared/skins';
 import type { GameEvent, GameState, PayReason, PlayerState } from '@shared/types';
 import { getStage } from '../three/Stage';
 import { tweens } from '../three/tween';
@@ -18,6 +19,7 @@ import { sfx } from './audio';
 
 const queue: GameUpdate[] = [];
 let running = false;
+const RENT_COINS: CelebrationDef = { shape: 'coin', colors: ['#FFC531', '#FFE27A', '#F4A51C'] };
 let cardKey = 0;
 let emoteKey = 0;
 
@@ -279,14 +281,27 @@ async function play(e: GameEvent, view: GameState, final: GameState, fast: boole
       note(e, view);
       return;
 
-    case 'pay':
+    case 'pay': {
+      const rent = e.reason === 'rent' && !!e.toId;
+      if (rent && !fast) {
+        // Make rent unmistakable: a banner over the payer, coins landing at the owner.
+        const amount = `$${e.amount.toLocaleString('en-US')}`;
+        stage.fx.banner(stage.tokenPos(e.fromId), `Rent ${amount}`, 'fx-bad');
+        stage.fx.celebrate(stage.tokenPos(e.toId!), RENT_COINS, 26, 0.45);
+        const payer = player(view, e.fromId)?.name ?? 'Someone';
+        const owner = player(view, e.toId)?.name ?? 'someone';
+        const where = e.tile !== undefined ? ` for ${TILES[e.tile].name}` : '';
+        if (mine(e.fromId)) useUI.getState().toast('info', `You paid ${amount} rent to ${owner}${where}`);
+        else if (mine(e.toId)) useUI.getState().toast('success', `${payer} paid you ${amount} rent${where}`);
+      }
       bump(view, e.fromId, -e.amount);
       bump(view, e.toId, e.amount);
       push();
       sfx(mine(e.toId) ? 'coin' : 'pay');
       note(e, view);
-      if (!fast) await tweens.wait(ANIM.pay * 0.7);
+      if (!fast) await tweens.wait((rent ? ANIM.rent : ANIM.pay) * 0.7);
       return;
+    }
 
     case 'collect':
       sfx('coin');

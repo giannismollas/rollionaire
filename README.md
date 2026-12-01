@@ -78,6 +78,7 @@ Without a Stripe key (and without the sandbox) the gem store tells players purch
 **Game**
 - Authoritative server rules engine (`shared/engine/engine.ts`) — clients only send intents, the server validates everything.
 - Full ruleset: doubles (3× → jail), jail (pay / Jail Pass / roll doubles, forced after 3 tries), rent with full-district doubling, transit & utility rents, even building, hotels, selling buildings, mortgages with 10% interest, auctions with live countdown, cash/property/Jail-Pass trading with counter-offers, debts, bankruptcy to players or the bank, 32 cards.
+- Rent is charged automatically when you land on someone else's property (not on mortgaged ones). Every payment shows a Rent banner over the payer and coins at the owner, and you get a message when you pay or receive rent. If you can't pay, the game waits while you sell houses or mortgage properties, and shows how much you can still raise. If even selling everything isn't enough, you're bankrupt and everything you own goes to the player you owe. When the timer runs out, the game sells and mortgages for you, then pays or declares bankruptcy.
 - House rules per table: starting cash, game length (classic or 20/30/50 rounds → richest wins), turn timer (fast/normal/relaxed/off), auctions, double rent, even build, Chill Zone jackpot, double START salary, no rent in jail, private tables, 2–4 players.
 - Bots (`shared/engine/bot.ts`) that buy, bid, build, mortgage, trade district swaps and answer offers — fill empty seats or play solo.
 - Keyboard: **Space** rolls the dice and ends your turn (it does whichever is next; holding it down does nothing extra), **B** buy, **A** auction, **Q/E** rotate the board.
@@ -159,6 +160,7 @@ scripts/           simulate.ts (rules soak test), smoke.ts (socket test), api-sm
 | `npm run typecheck` | TypeScript check of client, server and shared code |
 | `npm run sim -- 300` | Plays 300 headless bot games and checks rule invariants |
 | `npx tsx scripts/smoke.ts http://localhost:3000` | Guest login → solo game over websockets against a running server |
+| `npx tsx scripts/rules-test.ts` | Rent (houses, hotels, full districts, transit, utilities, mortgaged), debts, raising cash, bankruptcy and debt timeouts, checked against the engine with fixed dice. No server needed |
 | `npx tsx scripts/invite-smoke.ts` | Player IDs, invites by ID (and their error cases), invite-link previews and adding friends by ID, against `npm run dev` |
 | `ADMIN_CODE=… npx tsx scripts/api-smoke.ts` | End-to-end API test against `npm run dev`: panel access (wrong code, cookie flags, CSRF guard, game logins locked out), sandbox payments, reports, bans, catalog edits, settings, password reset. The access code comes only from the `ADMIN_CODE` environment variable |
 | `npm run admin -- …` | Admin panel access code and account CLI (see [Admin panel](#admin-panel)) |
