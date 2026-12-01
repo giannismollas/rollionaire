@@ -1,0 +1,18 @@
+node_modules/
+dist/
+data/
+*.log
+.DS_Store
+
+# local secrets and settings — never commit
+.env
+.env.*
+.dev-admin.local
+.claude/settings.local.json
+
+# Blender pipeline scratch and generated renders (rebuild with `npm run assets`);
+# only the contact sheets are kept as a visual overview of the asset set
+tools/blender/__pycache__/
+tools/blender/_tmp/
+tools/blender/previews/*
+!tools/blender/previews/_sheet_*.png

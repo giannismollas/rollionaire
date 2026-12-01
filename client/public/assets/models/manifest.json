@@ -1,0 +1,394 @@
+{
+  "generator": "tools/blender/build_assets.py (Blender 5.2.2 LTS)",
+  "units": "1 unit = 1 board unit; glTF Y-up, front faces +Z",
+  "origin": "bottom-center: every node rests on y=0 and its main vertical axis is at x=0,z=0. Exceptions: die and cloud are centred on the origin.",
+  "notes": {
+    "tokens": "origin is the token's vertical axis (sits on the centre of its base disc); bboxes of asymmetric tokens (e.g. the 3-fin rocket) are therefore not exactly symmetric",
+    "flag": "pole (and its small round foot) stands on the origin; the pennant points +X",
+    "materials": "PlayerColor is shared by every token in tokens.glb and by the flag in props.glb; clone it per instance before tinting",
+    "loading": "nodes with several materials load in three.js as a Group of Meshes (one per material); single-material nodes load as a Mesh"
+  },
+  "files": {
+    "tokens.glb": {
+      "sizeBytes": 4934064,
+      "nodes": [
+        {
+          "name": "token_pawn",
+          "bbox": {
+            "min": [-0.3486, 0.0, -0.3486],
+            "max": [0.3486, 1.0, 0.3486]
+          },
+          "triangles": 7488,
+          "materials": ["PlayerColor", "Gold"]
+        },
+        {
+          "name": "token_rocket",
+          "bbox": {
+            "min": [-0.3496, 0.0, -0.3963],
+            "max": [0.3496, 0.992, 0.2656]
+          },
+          "triangles": 10684,
+          "materials": ["PlayerColor", "rocket_Fins", "Chrome", "Ink", "Glass"]
+        },
+        {
+          "name": "token_crown",
+          "bbox": {
+            "min": [-0.3503, 0.0, -0.3323],
+            "max": [0.3503, 0.68, 0.3656]
+          },
+          "triangles": 11798,
+          "materials": ["Gold", "White", "crown_Gem", "PlayerColor"]
+        },
+        {
+          "name": "token_robot",
+          "bbox": {
+            "min": [-0.34, 0.0, -0.19],
+            "max": [0.34, 0.976, 0.219]
+          },
+          "triangles": 9488,
+          "materials": ["PlayerColor", "Chrome", "Emissive", "White", "robot_Visor"]
+        },
+        {
+          "name": "token_ghost",
+          "bbox": {
+            "min": [-0.3966, 0.0, -0.3049],
+            "max": [0.3967, 0.845, 0.305]
+          },
+          "triangles": 7888,
+          "materials": ["PlayerColor", "Ink", "White", "ghost_Blush"]
+        },
+        {
+          "name": "token_gem",
+          "bbox": {
+            "min": [-0.369, 0.0, -0.3433],
+            "max": [0.369, 0.644, 0.3433]
+          },
+          "triangles": 6542,
+          "materials": ["PlayerColor", "Gold"]
+        },
+        {
+          "name": "token_ufo",
+          "bbox": {
+            "min": [-0.3829, 0.0, -0.4],
+            "max": [0.3829, 0.7028, 0.4]
+          },
+          "triangles": 9776,
+          "materials": ["PlayerColor", "Chrome", "Emissive", "Glass", "ufo_Alien", "Ink", "ufo_Beam"]
+        },
+        {
+          "name": "token_planet",
+          "bbox": {
+            "min": [-0.3674, 0.0, -0.3895],
+            "max": [0.3674, 0.92, 0.3895]
+          },
+          "triangles": 10456,
+          "materials": ["PlayerColor", "Gold", "White", "Chrome"]
+        },
+        {
+          "name": "token_donut",
+          "bbox": {
+            "min": [-0.4, 0.0, -0.3997],
+            "max": [0.4, 0.5779, 0.3997]
+          },
+          "triangles": 10240,
+          "materials": ["Gold", "White", "donut_Dough", "donut_Band", "PlayerColor", "donut_SprinkleC", "donut_SprinkleA", "donut_SprinkleB"]
+        },
+        {
+          "name": "token_icecream",
+          "bbox": {
+            "min": [-0.2529, 0.0, -0.2623],
+            "max": [0.2653, 1.0, 0.262]
+          },
+          "triangles": 10196,
+          "materials": ["Gold", "icecream_Cone", "PlayerColor", "icecream_Cherry", "icecream_Stem"]
+        },
+        {
+          "name": "token_mushroom",
+          "bbox": {
+            "min": [-0.392, 0.0, -0.392],
+            "max": [0.392, 0.909, 0.392]
+          },
+          "triangles": 10116,
+          "materials": ["mushroom_Stem", "PlayerColor", "mushroom_Gills", "White", "Ink", "mushroom_Blush"]
+        },
+        {
+          "name": "token_cactus",
+          "bbox": {
+            "min": [-0.3285, 0.0, -0.3285],
+            "max": [0.3285, 0.9654, 0.3285]
+          },
+          "triangles": 11352,
+          "materials": ["PlayerColor", "cactus_Soil", "cactus_Green", "cactus_Flower", "cactus_FlowerCenter", "White"]
+        },
+        {
+          "name": "token_moneybag",
+          "bbox": {
+            "min": [-0.335, 0.0, -0.3099],
+            "max": [0.3351, 0.8992, 0.3429]
+          },
+          "triangles": 9472,
+          "materials": ["PlayerColor", "Gold", "White"]
+        },
+        {
+          "name": "token_piggy",
+          "bbox": {
+            "min": [-0.2769, 0.0, -0.4],
+            "max": [0.2767, 0.6753, 0.3718]
+          },
+          "triangles": 7924,
+          "materials": ["PlayerColor", "Ink", "White", "piggy_Blush", "Gold"]
+        },
+        {
+          "name": "token_burger",
+          "bbox": {
+            "min": [-0.3852, 0.0, -0.3847],
+            "max": [0.3858, 0.87, 0.3943]
+          },
+          "triangles": 10650,
+          "materials": ["burger_Bun", "burger_Patty", "burger_Cheese", "burger_Lettuce", "PlayerColor", "White", "burger_Pick", "Gold"]
+        },
+        {
+          "name": "token_gamepad",
+          "bbox": {
+            "min": [-0.3799, 0.0, -0.13],
+            "max": [0.38, 0.57, 0.13]
+          },
+          "triangles": 7996,
+          "materials": ["PlayerColor", "Ink", "gamepad_Yellow", "gamepad_Red", "gamepad_Green", "gamepad_Blue", "Chrome"]
+        },
+        {
+          "name": "token_balloon",
+          "bbox": {
+            "min": [-0.3189, 0.0, -0.3189],
+            "max": [0.3189, 1.0, 0.3189]
+          },
+          "triangles": 7288,
+          "materials": ["PlayerColor", "White", "Chrome", "Emissive", "balloon_Basket", "balloon_Rope"]
+        },
+        {
+          "name": "token_lighthouse",
+          "bbox": {
+            "min": [-0.3253, 0.0, -0.3193],
+            "max": [0.3123, 0.98, 0.3318]
+          },
+          "triangles": 9992,
+          "materials": ["PlayerColor", "White", "Ink", "Glass", "Emissive", "Gold", "lighthouse_Rock"]
+        },
+        {
+          "name": "token_octopus",
+          "bbox": {
+            "min": [-0.3769, 0.0, -0.3764],
+            "max": [0.3766, 0.7784, 0.3769]
+          },
+          "triangles": 8864,
+          "materials": ["PlayerColor", "Ink", "White", "octopus_Blush"]
+        },
+        {
+          "name": "token_trophy",
+          "bbox": {
+            "min": [-0.386, 0.0, -0.2801],
+            "max": [0.386, 0.9591, 0.2829]
+          },
+          "triangles": 10328,
+          "materials": ["PlayerColor", "Gold"]
+        },
+        {
+          "name": "token_die",
+          "bbox": {
+            "min": [-0.3466, 0.0, -0.3466],
+            "max": [0.3466, 0.623, 0.3466]
+          },
+          "triangles": 5330,
+          "materials": ["PlayerColor", "Ink", "Gold"]
+        },
+        {
+          "name": "token_cone",
+          "bbox": {
+            "min": [-0.285, 0.0, -0.285],
+            "max": [0.285, 0.951, 0.285]
+          },
+          "triangles": 4224,
+          "materials": ["PlayerColor", "White"]
+        },
+        {
+          "name": "token_hydrant",
+          "bbox": {
+            "min": [-0.328, 0.0, -0.262],
+            "max": [0.328, 0.81, 0.324]
+          },
+          "triangles": 6708,
+          "materials": ["PlayerColor", "Chrome"]
+        },
+        {
+          "name": "token_rook",
+          "bbox": {
+            "min": [-0.3051, 0.0, -0.3049],
+            "max": [0.3049, 0.9551, 0.3054]
+          },
+          "triangles": 6512,
+          "materials": ["PlayerColor", "Gold", "Ink"]
+        },
+        {
+          "name": "token_frog",
+          "bbox": {
+            "min": [-0.3693, 0.0, -0.2499],
+            "max": [0.3693, 0.735, 0.282]
+          },
+          "triangles": 7730,
+          "materials": ["PlayerColor", "frog_Belly", "White", "Ink", "frog_Blush"]
+        },
+        {
+          "name": "token_bulb",
+          "bbox": {
+            "min": [-0.2955, 0.0, -0.2955],
+            "max": [0.2955, 0.97, 0.2955]
+          },
+          "triangles": 7684,
+          "materials": ["PlayerColor", "Gold", "Glass", "Emissive", "Chrome"]
+        },
+        {
+          "name": "token_skyscraper",
+          "bbox": {
+            "min": [-0.237, 0.0, -0.237],
+            "max": [0.237, 1.0, 0.237]
+          },
+          "triangles": 5512,
+          "materials": ["PlayerColor", "Gold", "skyscraper_Window", "Chrome", "Emissive"]
+        },
+        {
+          "name": "token_key",
+          "bbox": {
+            "min": [-0.2916, 0.0, -0.2864],
+            "max": [0.2916, 0.9911, 0.2864]
+          },
+          "triangles": 7506,
+          "materials": ["PlayerColor", "Gold"]
+        },
+        {
+          "name": "token_whale",
+          "bbox": {
+            "min": [-0.3023, 0.0, -0.3286],
+            "max": [0.3236, 0.8153, 0.3187]
+          },
+          "triangles": 7382,
+          "materials": ["PlayerColor", "White", "whale_Belly", "Ink", "whale_Blush", "whale_Spout", "whale_Water"]
+        },
+        {
+          "name": "token_dragon",
+          "bbox": {
+            "min": [-0.3573, 0.0, -0.334],
+            "max": [0.3321, 0.8651, 0.3382]
+          },
+          "triangles": 7838,
+          "materials": ["PlayerColor", "dragon_Belly", "Ink", "White", "dragon_Blush", "dragon_Horn", "Gold"]
+        }
+      ]
+    },
+    "buildings.glb": {
+      "sizeBytes": 152328,
+      "nodes": [
+        {
+          "name": "house",
+          "bbox": {
+            "min": [-0.5, 0.0, -0.5],
+            "max": [0.5, 1.15, 0.5]
+          },
+          "triangles": 2104,
+          "materials": ["Trim", "Walls", "Roof", "Door", "Window"]
+        },
+        {
+          "name": "hotel",
+          "bbox": {
+            "min": [-1.0, 0.0, -0.55],
+            "max": [1.0, 2.255, 0.55]
+          },
+          "triangles": 2760,
+          "materials": ["Trim", "Walls", "Roof", "Window", "Door", "Sign"]
+        }
+      ]
+    },
+    "dice.glb": {
+      "sizeBytes": 149816,
+      "nodes": [
+        {
+          "name": "die",
+          "bbox": {
+            "min": [-0.5, -0.5, -0.5],
+            "max": [0.5, 0.5, 0.5]
+          },
+          "triangles": 7542,
+          "materials": ["Body", "Pips"]
+        }
+      ]
+    },
+    "props.glb": {
+      "sizeBytes": 275780,
+      "nodes": [
+        {
+          "name": "tree_round",
+          "bbox": {
+            "min": [-0.465, 0.0, -0.4502],
+            "max": [0.465, 1.3718, 0.4502]
+          },
+          "triangles": 2876,
+          "materials": ["Trunk", "Foliage"]
+        },
+        {
+          "name": "tree_pine",
+          "bbox": {
+            "min": [-0.4596, 0.0, -0.4647],
+            "max": [0.4596, 1.52, 0.4647]
+          },
+          "triangles": 2928,
+          "materials": ["Trunk", "Foliage"]
+        },
+        {
+          "name": "bush",
+          "bbox": {
+            "min": [-0.4101, 0.0, -0.3751],
+            "max": [0.4101, 0.5157, 0.3751]
+          },
+          "triangles": 2000,
+          "materials": ["Foliage"]
+        },
+        {
+          "name": "rock",
+          "bbox": {
+            "min": [-0.4361, 0.0, -0.3552],
+            "max": [0.4361, 0.5, 0.3552]
+          },
+          "triangles": 780,
+          "materials": ["Rock"]
+        },
+        {
+          "name": "cloud",
+          "bbox": {
+            "min": [-1.0, -0.4216, -0.5585],
+            "max": [1.0, 0.4216, 0.5585]
+          },
+          "triangles": 2600,
+          "materials": ["Cloud"]
+        },
+        {
+          "name": "flag",
+          "bbox": {
+            "min": [-0.062, 0.0, -0.062],
+            "max": [0.3429, 0.6, 0.062]
+          },
+          "triangles": 1112,
+          "materials": ["Chrome", "PlayerColor"]
+        },
+        {
+          "name": "lamp",
+          "bbox": {
+            "min": [-0.095, 0.0, -0.095],
+            "max": [0.095, 0.822, 0.095]
+          },
+          "triangles": 2216,
+          "materials": ["Ink", "Emissive"]
+        }
+      ]
+    }
+  },
+  "totalSizeBytes": 5511988
+}

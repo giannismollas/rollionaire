@@ -1,0 +1,9 @@
+# Text files are stored and checked out with LF on every OS
+* text=auto eol=lf
+
+# Binary assets
+*.glb binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
