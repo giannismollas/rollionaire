@@ -273,16 +273,30 @@ function paintTile(ctx: CanvasRenderingContext2D, t: TileDef, theme: BoardTheme,
   ctx.save();
   ctx.translate((L.x + HALF) * S, (L.z + HALF) * S);
   const isCornerTile = L.corner;
-  ctx.rotate(t.index === JAIL_INDEX ? 0 : L.artRotation);
   const w = (isCornerTile ? CORNER : TILE_W) * S;
   const d = TILE_D * S;
   const x0 = -w / 2;
   const y0 = -d / 2;
   const u = S; // one world unit in px
 
+  // Corner art is drawn diagonally (rotated 45°). Paint the square itself board-aligned and clip
+  // everything after it to that square: otherwise the background becomes a diamond whose points
+  // spill onto the neighbouring tiles while the tile's own corners stay unpainted.
+  if (isCornerTile) {
+    ctx.fillStyle = B.corner;
+    ctx.fillRect(x0, y0, w, d);
+    ctx.beginPath();
+    ctx.rect(x0, y0, w, d);
+    ctx.clip();
+  }
+  ctx.rotate(t.index === JAIL_INDEX ? 0 : L.artRotation);
+
+  /** Fill the whole tile whatever the rotation (a rotated corner needs √2 × its size; the clip trims it). */
+  const fillTile = () => (isCornerTile ? ctx.fillRect(-w * 0.75, -d * 0.75, w * 1.5, d * 1.5) : ctx.fillRect(x0, y0, w, d));
+
   // base face
   ctx.fillStyle = isCornerTile ? B.corner : B.tile;
-  ctx.fillRect(x0, y0, w, d);
+  fillTile();
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -373,7 +387,7 @@ function paintTile(ctx: CanvasRenderingContext2D, t: TileDef, theme: BoardTheme,
       g.addColorStop(0, '#E2FF8A');
       g.addColorStop(1, '#B4EE2A');
       ctx.fillStyle = g;
-      ctx.fillRect(x0, y0, w, d);
+      fillTile();
       ctx.font = `800 ${0.3 * u}px ${FONT_DISPLAY}`;
       ctx.fillStyle = '#16210A';
       ctx.fillText('START', 0, -0.05 * u);
@@ -427,7 +441,7 @@ function paintTile(ctx: CanvasRenderingContext2D, t: TileDef, theme: BoardTheme,
       g.addColorStop(0, '#FF7A7E');
       g.addColorStop(1, '#E2394F');
       ctx.fillStyle = g;
-      ctx.fillRect(x0, y0, w, d);
+      fillTile();
       ctx.font = `800 ${0.22 * u}px ${FONT_DISPLAY}`;
       ctx.fillStyle = '#FFFFFF';
       ctx.fillText('BUSTED!', 0, -0.35 * u);
